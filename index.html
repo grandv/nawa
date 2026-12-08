@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NAWA — ละคร AI ที่ทุกเรื่องมีตอนจบ</title>
+<meta name="description" content="ดูละคร AI ภาษาไทยที่ลงจบในเรื่อง ดูฟรีวันละ 1 เรื่อง">
+<meta name="theme-color" content="#0E0D12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="NAWA — ละคร AI ที่ทุกเรื่องมีตอนจบ">
+<meta property="og:description" content="ดูฟรีวันละ 1 เรื่อง ดูตัวอย่างได้ทุกเรื่อง">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app"><p class="boot">กำลังเปิด NAWA…</p></div>
+<nav class="tabs" aria-label="เมนูหลัก">
+<button data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>หน้าแรก</button>
+<button data-go="library"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>คลังของฉัน</button>
+<button data-go="me"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>บัญชี</button>
+</nav>
+<div id="layer"></div>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
