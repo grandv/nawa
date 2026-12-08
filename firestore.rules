@@ -1,14 +1,31 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    // ผู้ใช้อ่าน/เขียนได้เฉพาะข้อมูลของตัวเอง และค่าสิทธิ์ต้องอยู่ในช่วงที่ถูกต้อง
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && exists(/databases/$(db)/documents/admins/$(request.auth.token.email.lower()));
+    }
+
+    // รายชื่อผู้ดูแล: เพิ่มเอกสารชื่อ = อีเมล (ตัวเล็ก) ผ่าน Firebase Console เท่านั้น
+    match /admins/{email} {
+      allow read: if request.auth != null && request.auth.token.email.lower() == email;
+      allow write: if false;
+    }
+
+    // เรื่อง: ทุกคนอ่านได้ เฉพาะผู้ดูแลแก้ได้
+    match /stories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ข้อมูลผู้ใช้: อ่าน/เขียนได้เฉพาะของตัวเอง ค่าสิทธิ์ต้องอยู่ในช่วงที่ถูกต้อง
     match /users/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if request.auth != null && request.auth.uid == uid
         && request.resource.data.free is int && request.resource.data.free >= 0 && request.resource.data.free <= 1
         && request.resource.data.ads is int && request.resource.data.ads >= 0 && request.resource.data.ads <= 1;
     }
-    // อย่างอื่นปิดหมด
+
     match /{document=**} {
       allow read, write: if false;
     }

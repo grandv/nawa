@@ -1,4 +1,5 @@
 // NAWA web app
+import { fb, initFirebase, signIn as fbSignIn, signOut as fbSignOut, loadStories } from './fb.js';
 const CFG = Object.assign({ trailerSeconds: 180, adUnlocksPerDay: 1, unlockHours: 24, firebase: null }, window.NAWA_CONFIG || {});
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -11,7 +12,6 @@ let STORIES = [], GENRES = ['ทั้งหมด'], genre = 'ทั้งห�
 /* ---------- สถานะผู้ใช้: ในเครื่อง หรือ Firebase ---------- */
 const blank = () => ({ day: '', free: 1, ads: 0, unlocked: {}, liked: {} });
 let S = blank();
-const fb = { on: false, user: null, api: null };
 const readLocal = () => { try { return JSON.parse(localStorage.getItem('nawa') || '{}'); } catch (e) { return {}; } };
 async function save() {
   try { localStorage.setItem('nawa', JSON.stringify(S)); } catch (e) {}
@@ -23,34 +23,19 @@ async function save() {
 function roll() { if (S.day !== today()) { S.day = today(); S.free = 1; S.ads = 0; save(); } }
 const isOpen = id => { const t = S.unlocked[id]; return t && Date.now() - t < CFG.unlockHours * 3600000; };
 
-async function initFirebase() {
-  if (!CFG.firebase) return;
-  try {
-    const V = '10.12.2', base = `https://www.gstatic.com/firebasejs/${V}/`;
-    const [{ initializeApp }, auth, fs] = await Promise.all([
-      import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
-    const app = initializeApp(CFG.firebase);
-    const a = auth.getAuth(app), db = fs.getFirestore(app);
-    fb.api = { ...auth, ...fs, auth: a, db };
-    fb.on = true;
-    auth.onAuthStateChanged(a, async u => {
-      fb.user = u;
-      if (u) {
-        const snap = await fs.getDoc(fs.doc(db, 'users', u.uid));
-        S = Object.assign(blank(), snap.exists() ? snap.data() : readLocal());
-        roll(); save();
-      }
-      render();
-    });
-  } catch (e) { console.warn('Firebase ไม่พร้อม ใช้โหมดในเครื่อง', e); }
+async function onUser(u) {
+  if (u && fb.on) {
+    try {
+      const snap = await fb.api.getDoc(fb.api.doc(fb.api.db, 'users', u.uid));
+      S = Object.assign(blank(), snap.exists() ? snap.data() : readLocal());
+      roll(); save();
+    } catch (e) { toast('โหลดข้อมูลบัญชีไม่สำเร็จ'); }
+  }
+  if (STORIES.length) render();
 }
-async function signIn() {
-  if (!fb.on) return;
-  const p = new fb.api.GoogleAuthProvider();
-  try { await fb.api.signInWithPopup(fb.api.auth, p); }
-  catch (e) { try { await fb.api.signInWithRedirect(fb.api.auth, p); } catch (x) { toast('เข้าสู่ระบบไม่สำเร็จ'); } }
-}
-async function signOut() { if (fb.on) { await fb.api.signOut(fb.api.auth); S = Object.assign(blank(), readLocal()); render(); } }
+async function signIn() { if (!(await fbSignIn())) toast('เข้าสู่ระบบไม่สำเร็จ ลองอีกครั้ง'); }
+async function signOut() { await fbSignOut(); S = Object.assign(blank(), readLocal()); render(); toast('ออกจากระบบแล้ว'); }
+const needLogin = () => fb.on && !fb.user;
 
 /* ---------- ภาพปก ---------- */
 const art = (s, big) => s.poster && safeUrl(s.poster)
@@ -107,12 +92,13 @@ function library() {
 }
 function me() {
   const ios = /iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone;
-  const acct = !fb.on ? `<div class="panel"><b>โหมดทดลอง</b><span style="color:var(--soft);font-size:14px">สิทธิ์ดูฟรีและเรื่องที่ปลดถูกเก็บในเครื่องนี้ ระบบบัญชีกำลังมา</span></div>`
+  const acct = !fb.on ? `<div class="panel"><b>เข้าสู่ระบบ</b><span style="color:var(--soft);font-size:14px">ระบบบัญชียังไม่เปิดใช้ ตอนนี้สิทธิ์ดูฟรีและเรื่องที่ปลดถูกเก็บในเครื่องนี้</span><button class="btn ghost" disabled style="opacity:.55">เข้าสู่ระบบด้วย Google (เร็วๆ นี้)</button></div>`
     : fb.user ? `<div class="panel"><b>${esc(fb.user.displayName || 'บัญชีของฉัน')}</b><span style="color:var(--soft);font-size:14px">${esc(fb.user.email || '')}</span><button class="btn ghost" data-act="signout">ออกจากระบบ</button></div>`
     : `<div class="panel"><b>เข้าสู่ระบบ</b><span style="color:var(--soft);font-size:14px">เก็บเรื่องที่ปลดและถูกใจไว้ใช้ได้ทุกเครื่อง</span><button class="btn main" data-act="signin">เข้าสู่ระบบด้วย Google</button></div>`;
   return head() + `<section class="info"><h1>บัญชี</h1>${acct}
 <div class="panel"><b>ติดตั้ง NAWA บนมือถือ</b>${installEvt ? `<button class="btn main" data-act="install">ติดตั้งแอป</button>` : `<span style="color:var(--soft);font-size:14px">${ios ? 'iPhone: กดปุ่มแชร์ใน Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"' : 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มลงหน้าจอหลัก"'}</span>`}</div>
-<div class="panel"><b>เกี่ยวกับ NAWA</b><span style="color:var(--soft);font-size:14px">บ้านของละคร AI ภาษาไทย ทุกเรื่องลงจบในเรื่อง ดูฟรีวันละ 1 เรื่อง เร็วๆ นี้เปิดให้ครีเอเตอร์ลงเรื่องของตัวเองและรับส่วนแบ่งรายได้</span></div></section>`;
+<div class="panel"><b>เกี่ยวกับ NAWA</b><span style="color:var(--soft);font-size:14px">บ้านของละคร AI ภาษาไทย ทุกเรื่องลงจบในเรื่อง ดูฟรีวันละ 1 เรื่อง เร็วๆ นี้เปิดให้ครีเอเตอร์ลงเรื่องของตัวเองและรับส่วนแบ่งรายได้</span></div>
+<p class="small"><a href="admin.html">สำหรับทีมงาน NAWA</a></p></section>`;
 }
 
 /* ---------- แผ่นล่าง ---------- */
@@ -158,7 +144,7 @@ function wirePlayer(id) {
 }
 
 /* ---------- ทั่วไป ---------- */
-function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function toast(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 function render() {
   clearInterval(fake); roll();
   const r = (location.hash || '#home').slice(1), app = $('#app');
@@ -180,7 +166,10 @@ document.addEventListener('click', async e => {
   if (d.go) go(d.go);
   else if (d.genre) { genre = d.genre; render(); }
   else if (d.like) { S.liked[d.like] = !S.liked[d.like]; save(); render(); }
-  else if (d.use) { if (S.free > 0) { S.free = 0; unlock(d.use); } }
+  else if (d.use) {
+    if (needLogin()) { toast('เข้าสู่ระบบก่อนใช้สิทธิ์ดูฟรี'); go('me'); return; }
+    if (S.free > 0) { S.free = 0; unlock(d.use); }
+  }
   else if (d.sheet) layer.innerHTML = d.sheet === 'coins'
     ? sheet('เหรียญ', `<h2 style="font-size:22px">เติมเหรียญ</h2><p style="margin:0;color:var(--soft);font-size:14px">ระบบเติมเหรียญกำลังมา ตอนนี้ดูฟรีวันละ 1 เรื่องและดูโฆษณาปลดเพิ่มได้</p><button class="btn ghost" data-close>ตกลง</button>`)
     : unlockSheet(d.sheet.slice(7));
@@ -206,10 +195,10 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = 
 
 (async () => {
   S = Object.assign(blank(), readLocal());
-  try { STORIES = await (await fetch('stories.json', { cache: 'no-cache' })).json(); }
+  await initFirebase(CFG.firebase, onUser);
+  try { STORIES = (await loadStories()).filter(s => s && s.id && s.title); }
   catch (e) { STORIES = []; toast('โหลดรายการเรื่องไม่สำเร็จ'); }
   GENRES = ['ทั้งหมด', ...new Set(STORIES.map(s => s.genre))];
   render();
-  initFirebase();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

@@ -7,13 +7,21 @@ window.NAWA_CONFIG = {
   // ปลดแล้วดูซ้ำได้กี่ชั่วโมง
   unlockHours: 24,
 
-  // Firebase: เว้น null ไว้ = โหมดเดโม (เก็บสิทธิ์ในเครื่องผู้ใช้)
+  // Firebase (ระบบล็อกอิน + ฐานข้อมูล): เว้น null = ยังไม่เชื่อมต่อ
   // ใส่ค่าจาก Firebase Console > Project settings > Your apps > Web app
-  firebase: null
+  firebase: null,
   // firebase: {
   //   apiKey: "...",
   //   authDomain: "....firebaseapp.com",
   //   projectId: "...",
+  //   storageBucket: "....appspot.com",
   //   appId: "..."
-  // }
+  // },
+
+  // อีเมลผู้ดูแลที่เข้าหลังบ้านได้ (ต้องเพิ่มใน Firestore > admins ด้วย ดู README)
+  adminEmails: [],
+
+  // ปลายทางอัปโหลดไฟล์วิดีโอ/ปก: ยังไม่ตั้ง = ปุ่มอัปโหลดจะบันทึกไว้เป็น "รออัปโหลด"
+  // ตัวเลือกที่รองรับภายหลัง: "firebase-storage", "bunny-stream"
+  upload: { provider: null }
 };
