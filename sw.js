@@ -1,5 +1,5 @@
 // NAWA service worker: เปิดแอปได้แม้เน็ตช้า ไม่แคชวิดีโอ
-const CACHE = 'nawa-v2';
+const CACHE = 'nawa-v3';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'fb.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -1,8 +1,175 @@
 [
-  {"id":"rain-pier","title":"ฝนสุดท้ายที่ท่าเรือ","genre":"รักโรแมนติก","minutes":42,"status":"done","official":true,"featured":true,"hue":[340,22],"line":"เธอกลับมาเมืองเล็กริมทะเลเพื่อปิดร้านของแม่ แต่จดหมายฉบับเดียวทำให้ต้องตามหาคนที่แม่รอมาทั้งชีวิต","video":"","poster":""},
-  {"id":"canal-house","title":"บ้านริมคลองหลังที่สาม","genre":"ผีไทย","minutes":35,"status":"done","official":true,"hue":[160,250],"line":"ครอบครัวใหม่ย้ายเข้าบ้านไม้ราคาถูก ทุกคืนตีสามจะมีเสียงพายเรือมาจอดหน้าท่า","video":"","poster":""},
-  {"id":"next-room","title":"ห้องข้างๆ ของนาย","genre":"BL","minutes":48,"status":"done","official":true,"hue":[210,280],"line":"เด็กปีหนึ่งกับรุ่นพี่ห้องติดกันที่เปิดเพลงเสียงดังทุกคืน จนวันที่เพลงเงียบไป","video":"","poster":""},
-  {"id":"teak-heir","title":"ทายาทเรือนไม้สัก","genre":"ดราม่า","minutes":55,"status":"done","official":true,"hue":[28,8],"line":"พินัยกรรมของเจ้าสัวแบ่งมรดกให้คนแปลกหน้า ลูกหลานทั้งบ้านจึงต้องรู้ว่าเธอคือใคร","video":"","poster":""},
-  {"id":"ayutthaya-ink","title":"หมึกแดงกรุงเก่า","genre":"ย้อนยุค","minutes":50,"status":"done","official":true,"hue":[0,40],"line":"อาลักษณ์หนุ่มพบว่าสาส์นที่ตนคัดลอกคือแผนลอบปลงพระชนม์","video":"","poster":""},
-  {"id":"last-train","title":"รถไฟเที่ยวสุดท้าย","genre":"รักโรแมนติก","minutes":38,"status":"done","official":true,"hue":[260,320],"line":"สองคนแปลกหน้าติดอยู่บนรถไฟที่ไม่ยอมจอดสถานีไหนเลยหนึ่งคืน","video":"","poster":""}
+ {
+  "id": "rain-pier",
+  "title": "ฝนสุดท้ายที่ท่าเรือ",
+  "genre": "รักโรแมนติก",
+  "minutes": 42,
+  "status": "done",
+  "official": true,
+  "featured": true,
+  "hue": [
+   340,
+   22
+  ],
+  "line": "เธอกลับมาเมืองเล็กริมทะเลเพื่อปิดร้านของแม่ แต่จดหมายฉบับเดียวทำให้ต้องตามหาคนที่แม่รอมาทั้งชีวิต",
+  "video": "",
+  "poster": "",
+  "type": "series"
+ },
+ {
+  "id": "canal-house",
+  "title": "บ้านริมคลองหลังที่สาม",
+  "genre": "ผีไทย",
+  "minutes": 35,
+  "status": "done",
+  "official": true,
+  "hue": [
+   160,
+   250
+  ],
+  "line": "ครอบครัวใหม่ย้ายเข้าบ้านไม้ราคาถูก ทุกคืนตีสามจะมีเสียงพายเรือมาจอดหน้าท่า",
+  "video": "",
+  "poster": "",
+  "type": "series"
+ },
+ {
+  "id": "next-room",
+  "title": "ห้องข้างๆ ของนาย",
+  "genre": "BL",
+  "minutes": 48,
+  "status": "done",
+  "official": true,
+  "hue": [
+   210,
+   280
+  ],
+  "line": "เด็กปีหนึ่งกับรุ่นพี่ห้องติดกันที่เปิดเพลงเสียงดังทุกคืน จนวันที่เพลงเงียบไป",
+  "video": "",
+  "poster": "",
+  "type": "series"
+ },
+ {
+  "id": "teak-heir",
+  "title": "ทายาทเรือนไม้สัก",
+  "genre": "ดราม่า",
+  "minutes": 55,
+  "status": "done",
+  "official": true,
+  "hue": [
+   28,
+   8
+  ],
+  "line": "พินัยกรรมของเจ้าสัวแบ่งมรดกให้คนแปลกหน้า ลูกหลานทั้งบ้านจึงต้องรู้ว่าเธอคือใคร",
+  "video": "",
+  "poster": "",
+  "type": "series"
+ },
+ {
+  "id": "ayutthaya-ink",
+  "title": "หมึกแดงกรุงเก่า",
+  "genre": "ย้อนยุค",
+  "minutes": 50,
+  "status": "done",
+  "official": true,
+  "hue": [
+   0,
+   40
+  ],
+  "line": "อาลักษณ์หนุ่มพบว่าสาส์นที่ตนคัดลอกคือแผนลอบปลงพระชนม์",
+  "video": "",
+  "poster": "",
+  "type": "series"
+ },
+ {
+  "id": "last-train",
+  "title": "รถไฟเที่ยวสุดท้าย",
+  "genre": "รักโรแมนติก",
+  "minutes": 38,
+  "status": "done",
+  "official": true,
+  "hue": [
+   260,
+   320
+  ],
+  "line": "สองคนแปลกหน้าติดอยู่บนรถไฟที่ไม่ยอมจอดสถานีไหนเลยหนึ่งคืน",
+  "video": "",
+  "poster": "",
+  "type": "series"
+ },
+ {
+  "id": "nawa-talk",
+  "type": "podcast",
+  "title": "NAWA Talk เบื้องหลังละคร AI",
+  "genre": "เบื้องหลัง",
+  "host": "ทีม NAWA",
+  "status": "ongoing",
+  "official": true,
+  "hue": [
+   190,
+   250
+  ],
+  "line": "คุยเบื้องหลังการทำละคร AI ทุกเรื่องบน NAWA ตั้งแต่เขียนบทจนถึงเจนภาพ",
+  "poster": "",
+  "episodes": [
+   {
+    "title": "EP1 ละคร AI หนึ่งเรื่องใช้เวลาทำกี่วัน",
+    "minutes": 24,
+    "media": ""
+   },
+   {
+    "title": "EP2 ทำยังไงให้หน้าตัวละครไม่เปลี่ยน",
+    "minutes": 31,
+    "media": ""
+   }
+  ]
+ },
+ {
+  "id": "night-letters",
+  "type": "podcast",
+  "title": "จดหมายตอนตีสอง",
+  "genre": "ความรัก",
+  "host": "[ชื่อผู้จัด]",
+  "status": "ongoing",
+  "official": true,
+  "hue": [
+   300,
+   220
+  ],
+  "line": "อ่านเรื่องรักที่ส่งมาจากผู้ฟัง เปิดฟังก่อนนอน",
+  "poster": "",
+  "episodes": [
+   {
+    "title": "EP1 คนที่ไม่เคยได้บอกลา",
+    "minutes": 18,
+    "media": ""
+   }
+  ]
+ },
+ {
+  "id": "ai-studio",
+  "type": "vodcast",
+  "title": "AI Studio สอนทำละครด้วย AI",
+  "genre": "สอนทำ",
+  "host": "ทีม NAWA",
+  "status": "ongoing",
+  "official": true,
+  "hue": [
+   150,
+   40
+  ],
+  "line": "พอดแคสต์วิดีโอ เปิดหน้าจอให้ดูทุกขั้นตอนการสร้างละคร AI",
+  "poster": "",
+  "episodes": [
+   {
+    "title": "EP1 เริ่มจากบทหนึ่งหน้า",
+    "minutes": 35,
+    "media": ""
+   },
+   {
+    "title": "EP2 ล็อกหน้าตัวละครด้วยภาพอ้างอิง",
+    "minutes": 40,
+    "media": ""
+   }
+  ]
+ }
 ]

@@ -1,5 +1,15 @@
 // ตั้งค่า NAWA — แก้ไฟล์นี้ไฟล์เดียวพอ
 window.NAWA_CONFIG = {
+  // ประเภทเนื้อหา — เพิ่มหมวดใหม่ได้ที่นี่
+  //   id: รหัส (ห้ามซ้ำ)  label: ชื่อที่โชว์  kind: series = เรื่องเดียวจบ, audio = ฟังเป็นตอน, video = ดูเป็นตอน
+  //   free: true = ดูฟรีไม่นับสิทธิ์รายวัน
+  types: [
+    { id: 'series',  label: 'ซีรีส์',          kind: 'series', free: false },
+    { id: 'podcast', label: 'พอดแคสต์เสียง',   kind: 'audio',  free: true },
+    { id: 'vodcast', label: 'พอดแคสต์วิดีโอ',  kind: 'video',  free: true }
+    // ตัวอย่างหมวดเพิ่ม: { id: 'docu', label: 'สารคดีสั้น', kind: 'video', free: true }
+  ],
+
   // ความยาวตัวอย่างฟรี (วินาที)
   trailerSeconds: 180,
   // ปลดเพิ่มด้วยโฆษณาได้กี่เรื่องต่อวัน
